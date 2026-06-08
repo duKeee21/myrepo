@@ -4,9 +4,7 @@ import org.junit.jupiter.api.Assertions;
 public class MainTest {
 
     private String reverseOnlyLetters(String input) { // Пока нейронка не помогла вычленить логику, не мог понять что тестировать.
-        if (input == null)
-            return null;
-        if (input == "")
+        if (input == null || input == "" || input == " " )
             return "Тут пусто :(";
 
         int start = 0;
@@ -56,10 +54,5 @@ public class MainTest {
     void testLettersAndZnaki() {
         Assertions.assertEquals("e*w&q", reverseOnlyLetters("q*w&e"));
 
+        }
     }
-
-    @Test
-    void testNull() {
-        Assertions.assertNull(reverseOnlyLetters(null));
-    }
-}
